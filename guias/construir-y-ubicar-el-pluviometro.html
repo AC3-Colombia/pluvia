@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Pluvia — Guía del pluviómetro casero para los llanos del Casanare</title>
+<style>
+ @page{size:A4;margin:16mm 15mm}
+ *{box-sizing:border-box}
+ body{margin:0;background:#e9edf1;font-family:Georgia,"Times New Roman",serif;color:#111;font-size:11.2pt;line-height:1.45}
+ .pagina{width:210mm;min-height:297mm;padding:16mm 15mm;margin:10mm auto;background:#fff;
+   box-shadow:0 3px 16px rgba(0,0,0,.15);position:relative}
+ h1{font-family:Helvetica,Arial,sans-serif;font-size:22pt;margin:0 0 3mm;line-height:1.1}
+ h2{font-family:Helvetica,Arial,sans-serif;font-size:13pt;margin:7mm 0 2mm;border-bottom:1.5pt solid #111;padding-bottom:1.5mm}
+ h3{font-family:Helvetica,Arial,sans-serif;font-size:11pt;margin:5mm 0 1mm}
+ p{margin:0 0 3mm;text-align:justify}
+ ul,ol{margin:0 0 3mm;padding-left:6mm}
+ li{margin-bottom:1.5mm}
+ .logo{width:44mm;height:13mm;background-image:url("../logo.svg");
+   background-repeat:no-repeat;background-size:contain;margin-bottom:5mm}
+ .sub{font-family:Helvetica,Arial,sans-serif;font-size:9.5pt;color:#444;margin-bottom:6mm}
+ .caja{border:1pt solid #111;padding:3mm 4mm;margin:4mm 0;background:#f4f4f4}
+ .caja h3{margin-top:0}
+ .ojo{border-left:3pt solid #111;padding-left:4mm;margin:4mm 0}
+ table{width:100%;border-collapse:collapse;margin:3mm 0;font-size:10pt}
+ th,td{border:0.5pt solid #666;padding:1.8mm 2.5mm;text-align:left;vertical-align:top}
+ th{background:#e6e6e6;font-family:Helvetica,Arial,sans-serif;font-size:9.5pt}
+ .pie{position:absolute;bottom:9mm;left:15mm;right:15mm;font-family:Helvetica,Arial,sans-serif;
+   font-size:8pt;color:#555;border-top:0.5pt solid #999;padding-top:2mm;display:flex;justify-content:space-between}
+ .fig{border:0.5pt solid #666;padding:3mm;margin:4mm 0;text-align:center}
+ .fig svg{width:100%;max-width:150mm}
+ .fig figcaption{font-family:Helvetica,Arial,sans-serif;font-size:9pt;color:#444;margin-top:2mm}
+ @media print{body{background:#fff}.pagina{margin:0;box-shadow:none;page-break-after:always;min-height:0}}
+</style></head><body>
+
+<!-- ============ PÁGINA 1 ============ -->
+<section class="pagina">
+  <div class="logo"></div>
+  <h1>Cómo construir y ubicar un pluviómetro casero</h1>
+  <div class="sub">Guía para los llanos del Casanare · Proyecto Pluvia — AC3 · Agosto de 2026<br>
+  Siguiendo las recomendaciones del IDEAM y del programa GLOBE de la NASA</div>
+
+  <p>Medir la lluvia es de las cosas más sencillas que se pueden hacer en ciencia, y de las más útiles.
+  Un dato tomado todos los días en el mismo sitio, durante años, vale más que un instrumento carísimo usado
+  una semana. Esta guía explica cómo construir un pluviómetro que sirva de verdad y —lo que casi nadie
+  cuenta— <strong>dónde ponerlo</strong>, que es donde se pierde la mayoría de las mediciones.</p>
+
+  <h2>Primero: qué significa un milímetro de lluvia</h2>
+  <p>Cuando decimos que cayeron 10 milímetros, queremos decir que si el agua no se hubiera escurrido ni
+  absorbido, formaría una capa de 10 milímetros de alto sobre todo el terreno. En un metro cuadrado, eso
+  es exactamente <strong>10 litros</strong>: un balde lleno.</p>
+  <p>Por eso la lluvia se mide en milímetros y no en litros: la altura es la misma sin importar el tamaño
+  del recipiente. Un pluviómetro pequeño y un potrero entero reciben la misma altura de agua.</p>
+
+  <h2>Segundo: dos pluviómetros distintos, para dos cosas distintas</h2>
+  <p>Conviene tener claro esto desde el principio, porque evita discusiones después.</p>
+  <table>
+    <tr><th style="width:26%">&nbsp;</th><th>Pluviómetro de clase</th><th>Pluviómetro de la red</th></tr>
+    <tr><td><strong>Para qué sirve</strong></td><td>Aprender: entender la medida, hacer la práctica, comparar</td><td>Aportar datos a la red y al programa GLOBE de la NASA</td></tr>
+    <tr><td><strong>Con qué se hace</strong></td><td>Una botella o un recipiente recto y una regla</td><td>Boca de 102 mm o más, 280 mm de alto, tubo interior de medición</td></tr>
+    <tr><td><strong>Precisión</strong></td><td>Aproximada, del orden del milímetro</td><td>0,2 mm, que es lo que exige GLOBE</td></tr>
+    <tr><td><strong>Cuántos</strong></td><td>Uno por estudiante, si se quiere</td><td>Uno por sitio, bien instalado y sostenido en el tiempo</td></tr>
+  </table>
+  <p>Los dos son legítimos. Lo que no se puede es confundirlos: un dato tomado con botella no debe entrar a
+  la red como si fuera de estación certificada. <strong>Por eso cada estación de Pluvia guarda con qué
+  instrumento se midió.</strong></p>
+
+  <div class="pie"><span>Pluvia — AC3 · Guía del pluviómetro casero</span><span>Página 1 de 5</span></div>
+</section>
+
+<!-- ============ PÁGINA 2 ============ -->
+<section class="pagina">
+  <h2>Construcción</h2>
+
+  <h3>Opción A · El de clase, con botella (30 minutos)</h3>
+  <p><strong>Materiales:</strong> una botella plástica transparente de paredes rectas (las de refresco de dos
+  litros sirven, las de agua muy delgadas no), tijeras o bisturí, cinta transparente, una regla y unas piedras
+  o arena.</p>
+  <ol>
+    <li>Corte la botella por la parte de arriba, donde termina de ser recta.</li>
+    <li>Voltee esa parte de arriba y métala como embudo en el cuerpo de la botella. Péguela con cinta.</li>
+    <li>Ponga piedras o arena en el fondo para que el viento no la tumbe. Ese peso no afecta la medida,
+    porque el cero se marca después.</li>
+    <li>Eche agua hasta cubrir las piedras y las curvas del fondo, y <strong>ahí</strong> marque el cero.
+    Las curvas del fondo son la razón por la que los primeros milímetros mienten.</li>
+    <li>Pegue la regla o una tira de papel graduada por fuera, con el cero en esa marca.</li>
+  </ol>
+
+  <h3>Opción B · El de la red, con embudo y probeta (más preciso y sigue barato)</h3>
+  <p>El truco del pluviómetro profesional no es el material: es que el agua recogida en una boca ancha se
+  vierte en un tubo delgado, y así la lectura se amplía. Si el tubo tiene la décima parte del área de la boca,
+  cada milímetro de lluvia sube diez milímetros en el tubo, y se puede leer con precisión de 0,2 mm.</p>
+  <p><strong>Materiales:</strong> un tubo o recipiente cilíndrico recto con boca de 102 mm o más (esa es la
+  medida que exige GLOBE), un embudo del mismo diámetro que la boca, y una probeta graduada de laboratorio
+  o un tubo transparente delgado, de unos 32 mm.</p>
+  <ol>
+    <li>Mida con calibrador el diámetro interno real de la boca. No confíe en lo que diga el vendedor.</li>
+    <li>Arme: embudo arriba, tubo delgado adentro, cilindro exterior como reserva para cuando el tubo se
+    desborde en un aguacero.</li>
+    <li>Selle el fondo del tubo delgado de modo que quede <strong>plano</strong>.</li>
+    <li>Calibre como se explica en la página siguiente, y solo entonces pegue la escala.</li>
+  </ol>
+
+  <div class="caja">
+    <h3>El error que arruina un pluviómetro bien hecho</h3>
+    <p style="margin:0">Pegar la escala antes de calibrar. La escala no se dibuja con una regla común: se
+    marca con agua medida, echando cantidades conocidas y anotando hasta dónde llegan. Un pluviómetro con
+    escala inventada mide todos los días, durante años, un número que no es.</p>
+  </div>
+
+  <div class="pie"><span>Pluvia — AC3 · Guía del pluviómetro casero</span><span>Página 2 de 5</span></div>
+</section>
+
+<!-- ============ PÁGINA 3 ============ -->
+<section class="pagina">
+  <h2>Calibración: cómo se marca la escala</h2>
+  <p>Se necesita una báscula de cocina de las que pesan al gramo. Un mililitro de agua pesa un gramo, así que
+  la báscula es, en la práctica, el instrumento de medida más exacto y barato que hay en una casa.</p>
+
+  <h3>Cuánta agua es un milímetro de lluvia</h3>
+  <p>Depende del diámetro de la boca, y se calcula una sola vez:</p>
+  <div class="caja" style="text-align:center">
+    <p style="margin:0;text-align:center"><strong>agua para 1 mm de lluvia (en gramos) = área de la boca en cm² ÷ 10</strong></p>
+    <p style="margin:2mm 0 0;text-align:center;font-size:10pt">Para la boca de 102 mm que pide GLOBE: área 81,7 cm² → <strong>8,17 gramos por milímetro</strong></p>
+  </div>
+
+  <h3>El procedimiento</h3>
+  <ol>
+    <li>Ponga el pluviómetro vertical y vacío, sobre una mesa firme.</li>
+    <li>Pese en la báscula un recipiente con agua y anote ese peso.</li>
+    <li>Vierta un poco de agua en el pluviómetro, despacio y por la pared, para que no queden gotas colgadas.</li>
+    <li>Vuelva a pesar el recipiente. <strong>La resta es el agua que entró</strong>, y así no importa la que
+    quedó pegada en las paredes del recipiente.</li>
+    <li>Mida con la regla hasta dónde subió el agua y anote las dos cosas: gramos acumulados y altura.</li>
+    <li>Repita en pasos, hasta llenar el tubo. Marque la escala en las alturas que midió, no en las que
+    deberían ser.</li>
+  </ol>
+  <p>Entre más agua use en cada paso, mejor: el error de leer la altura con una regla es siempre el mismo,
+  medio milímetro más o menos, y sobre una columna alta pesa mucho menos.</p>
+
+  <table>
+    <tr><th>Lluvia que representa</th><th>Agua a pesar (boca de 102 mm)</th><th>Altura esperada en un tubo de 32 mm</th></tr>
+    <tr><td>1 mm</td><td>8,2 g</td><td>10 mm</td></tr>
+    <tr><td>5 mm</td><td>40,9 g</td><td>50 mm</td></tr>
+    <tr><td>10 mm</td><td>81,7 g</td><td>100 mm</td></tr>
+    <tr><td>20 mm</td><td>163,4 g</td><td>200 mm</td></tr>
+  </table>
+
+  <div class="ojo">
+    <p style="margin:0">Si no tiene báscula: use una jeringa de farmacia para echar el agua. Es menos exacta
+    —se equivoca alrededor de un cinco por ciento— pero sirve para el pluviómetro de clase. Para el de la red,
+    consiga la báscula.</p>
+  </div>
+
+  <div class="pie"><span>Pluvia — AC3 · Guía del pluviómetro casero</span><span>Página 3 de 5</span></div>
+</section>
+
+<!-- ============ PÁGINA 4 ============ -->
+<section class="pagina">
+  <h2>Dónde ponerlo: lo que decide si el dato sirve</h2>
+  <p>Un pluviómetro mal ubicado es peor que no tener pluviómetro, porque produce números que parecen buenos.
+  Estas son las reglas, y de dónde salen.</p>
+
+  <h3>La regla de las cuatro veces (IDEAM y GLOBE coinciden)</h3>
+  <p>Todo obstáculo —un árbol, una casa, un muro, un tanque— debe estar a una distancia <strong>de al menos
+  cuatro veces su altura</strong>. Un árbol de 10 metros obliga a separarse 40 metros. El IDEAM lo exige así
+  para sus estaciones de precipitación y GLOBE dice exactamente lo mismo.</p>
+  <p>La razón es el viento: es la principal fuente de error en la medición de lluvia. Un obstáculo cerca
+  desvía las gotas y el pluviómetro recoge de menos, sin que nadie lo note.</p>
+
+  <h3>La altura: aquí las dos normas no dicen lo mismo</h3>
+  <p>Vale la pena saberlo, porque es una diferencia real y hay que tomar una decisión:</p>
+  <ul>
+    <li><strong>El IDEAM</strong> instala la boca colectora a <strong>1,50 m del piso</strong>, sobre un mástil
+    galvanizado empotrado en concreto. Es la convención de la red nacional.</li>
+    <li><strong>GLOBE</strong> recomienda ponerlo <strong>lo más bajo que sea práctico</strong>, y en su
+    esquema la boca queda a unos <strong>0,5 m</strong>. El argumento es el mismo viento: sopla más fuerte
+    entre más alto, así que un pluviómetro bajo se equivoca menos.</li>
+  </ul>
+  <p>Para Pluvia lo importante no es cuál de las dos, sino que <strong>toda la red use la misma y quede
+  anotada en la ficha de cada estación</strong>. Comparar estaciones entre sí exige que estén medidas igual.
+  Si los datos van a GLOBE, siga a GLOBE. En potrero con ganado, la altura baja no es viable y conviene subirlo
+  y cercarlo: es preferible un pluviómetro a 1,50 m que uno volteado por una vaca.</p>
+
+  <h3>Detalles de montaje que casi nadie hace y sí importan</h3>
+  <ul>
+    <li>La boca del pluviómetro debe quedar unos <strong>10 cm por encima del tope del poste</strong>, para que
+    no le salpique el agua que rebota en el poste.</li>
+    <li><strong>Corte el tope del poste en diagonal</strong>, inclinado hacia el lado contrario, para que las
+    gotas salpiquen lejos del instrumento. Es una recomendación explícita de GLOBE.</li>
+    <li>La boca tiene que quedar <strong>perfectamente horizontal</strong>. Compruébelo con un nivel en dos
+    direcciones.</li>
+    <li>El suelo alrededor debe ser <strong>tierra con pasto bajo</strong>. Nunca sobre un techo, ni sobre
+    cemento o placa, que salpican.</li>
+  </ul>
+
+  <div class="pie"><span>Pluvia — AC3 · Guía del pluviómetro casero</span><span>Página 4 de 5</span></div>
+</section>
+
+<!-- ============ PÁGINA 5 ============ -->
+<section class="pagina">
+  <h2>Lo propio del llano casanareño</h2>
+  <ul>
+    <li><strong>El árbol solitario del potrero.</strong> Es el sitio más cómodo y el peor de todos: da sombra
+    de lluvia y desvía el viento. Aplique la regla de las cuatro veces sin excepción.</li>
+    <li><strong>El ganado.</strong> Voltea todo lo que se pueda rascar. Un cercado pequeño alrededor del poste
+    cuesta poco y salva la estación.</li>
+    <li><strong>La inundación.</strong> En invierno hay terrenos que se cubren. El poste debe quedar bien
+    anclado y por encima del nivel que alcanza el agua, y el sitio no debe ser una zona de encharcamiento.</li>
+    <li><strong>El pasto que crece.</strong> Lo que hoy es pasto bajo, en dos meses es un obstáculo. Manténgalo
+    cortado alrededor; el sitio cambia solo si nadie lo cuida.</li>
+    <li><strong>El sol.</strong> El plástico se vuelve quebradizo y opaco. Revise el instrumento cada seis meses
+    y cambie lo que esté amarillo o agrietado.</li>
+    <li><strong>Los pájaros.</strong> Se posan en el borde y ensucian o desvían el agua. Un aro con alambres
+    delgados apuntando hacia afuera lo resuelve. <strong>Nunca tape la boca con malla:</strong> cambia lo que
+    recoge y hace salpicar.</li>
+    <li><strong>Los aguaceros del llano.</strong> Son intensos: revise que el instrumento mida lo que cae en
+    esos días sin desbordarse, y si se desbordó, anótelo. Un dato desbordado no es un dato menor: es un dato
+    incompleto.</li>
+    <li><strong>La época seca.</strong> De diciembre a marzo va a anotar ceros durante semanas.
+    <strong>Ese cero es un dato tan importante como un aguacero</strong>, y es justamente el que permite
+    demostrar una sequía. No dejar de reportar.</li>
+  </ul>
+
+  <h2>La rutina diaria</h2>
+  <ol>
+    <li>Mida <strong>siempre a la misma hora</strong>. Si cada quien mide cuando puede, los días no coinciden
+    entre estaciones y los datos no se pueden comparar. La hora de la mañana es la habitual.</li>
+    <li>Lea con el ojo a la altura del agua, no desde arriba.</li>
+    <li>Anote y reporte:
+      <ul>
+        <li><strong>El valor</strong>, con un decimal.</li>
+        <li><strong>0,0</strong> si no llovió. Es un dato.</li>
+        <li><strong>T</strong> si llovió menos de 0,5 mm (trazas).</li>
+        <li><strong>M</strong> si no se pudo medir: se derramó, se olvidó, no estuvo. <strong>M no es cero.</strong></li>
+      </ul>
+    </li>
+    <li>Vacíe por completo el pluviómetro y déjelo listo para el día siguiente.</li>
+  </ol>
+
+  <div class="caja">
+    <h3>Fuentes</h3>
+    <p style="margin:0;font-size:10pt">IDEAM, <em>Guía para el emplazamiento de las estaciones meteorológicas</em>
+    (GDI-G006, versión 3, 2024): regla de los obstáculos a cuatro veces su altura y altura de la boca colectora
+    a 1,50 m. · Programa GLOBE, protocolo de precipitación y guía de selección del sitio: especificación del
+    instrumento (boca de 102 mm, 280 mm de alto, escala de 0,2 mm), obstáculos a cuatro veces su altura,
+    pluviómetro lo más bajo que sea práctico y el corte en diagonal del poste. · Los cálculos de calibración
+    fueron verificados para esta guía.</p>
+  </div>
+
+  <p style="font-size:9.5pt;color:#444;margin-top:5mm">Proyecto Pluvia — AC3, con el apoyo del programa NASA
+  Lifelines. Material libre bajo licencia Creative Commons Atribución (CC-BY): puede copiarlo, imprimirlo y
+  adaptarlo citando la fuente. Redactado por el asistente de Leonardo Gutiérrez (Rumbo Digital) a petición del
+  equipo de Pluvia, 30 de agosto de 2026.</p>
+
+  <div class="pie"><span>Pluvia — AC3 · Guía del pluviómetro casero</span><span>Página 5 de 5</span></div>
+</section>
+</body></html>

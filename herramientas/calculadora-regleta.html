@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pluvia — Calculadora y generador de regleta</title>
+<style>
+ :root{--amarillo:#FBC909;--azul-claro:#2DB2FF;--azul:#1270D9;--azul-oscuro:#0A327A;
+   --azul-noche:#08295F;--tinta:#1A1D1F;--gris:#6F7A80;--ok:#1a7f37;--mal:#a3261a}
+ *{box-sizing:border-box}
+ body{margin:0;background:#eef1f4;color:var(--tinta);
+   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+   font-size:16px;line-height:1.55}
+ .hoja{max-width:900px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 24px rgba(8,41,95,.12)}
+ header{background:var(--azul-noche);color:#fff;padding:32px 40px}
+ header h1{font-size:28px;margin:0 0 6px}
+ header p{margin:0;color:#8BE5FD;font-size:15px}
+ main{padding:28px 40px 60px}
+ h2{color:var(--azul-noche);font-size:21px;margin:34px 0 10px;border-bottom:3px solid var(--amarillo);padding-bottom:7px}
+ .campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:18px 0}
+ label{display:block;font-size:14px;font-weight:600;color:var(--azul-oscuro);margin-bottom:5px}
+ label small{display:block;font-weight:400;color:var(--gris);font-size:13px;margin-top:2px}
+ input[type=number]{width:100%;padding:10px 12px;border:2px solid #cfdcea;border-radius:8px;font-size:17px;font-family:inherit}
+ input[type=number]:focus{outline:none;border-color:var(--azul-claro)}
+ .res{background:#F2F8FE;border-left:7px solid var(--azul-claro);padding:18px 22px;border-radius:0 8px 8px 0;margin:18px 0}
+ .res dl{display:grid;grid-template-columns:1fr auto;gap:8px 18px;margin:0}
+ .res dt{color:var(--gris);font-size:15px}
+ .res dd{margin:0;font-weight:700;font-size:19px;color:var(--azul-noche);text-align:right;font-variant-numeric:tabular-nums}
+ .veredicto{padding:16px 20px;border-radius:8px;margin:16px 0;font-size:15px}
+ .veredicto.si{background:#e8f6ec;border-left:7px solid var(--ok)}
+ .veredicto.no{background:#fdecea;border-left:7px solid var(--mal)}
+ .veredicto b{display:block;margin-bottom:5px;font-size:17px}
+ table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+ th,td{border:1px solid #dbe5ee;padding:8px 12px;text-align:right}
+ th{background:#F2F8FE;color:var(--azul-oscuro);text-align:right}
+ th:first-child,td:first-child{text-align:left}
+ .aviso{background:#FFF7DA;border-left:7px solid var(--amarillo);padding:16px 20px;margin:18px 0;font-size:15px}
+ button{background:var(--azul);color:#fff;border:0;padding:13px 22px;border-radius:8px;font-size:16px;
+   font-family:inherit;font-weight:600;cursor:pointer}
+ button:hover{background:var(--azul-oscuro)}
+ #regleta{margin-top:20px;border:1px solid #dbe5ee;padding:10px;overflow:auto;background:#fff}
+ .control{font-size:14px;color:var(--gris)}
+ @media print{
+   body{background:#fff}.hoja{box-shadow:none;max-width:none}
+   header,h2,.campos,.res,.veredicto,.aviso,button,table,.noimprimir{display:none!important}
+   main{padding:0}#regleta{border:0;padding:0}
+ }
+</style></head><body>
+<div class="hoja">
+<header>
+  <h1>Calculadora y generador de regleta</h1>
+  <p>Proyecto Pluvia · para construir un pluviómetro que cumpla la especificación de GLOBE</p>
+</header>
+<main>
+
+<div class="aviso noimprimir">
+  <strong>Cómo se usa.</strong> Midan con calibrador el <em>diámetro interno real</em> de los dos tubos que hayan
+  conseguido — no el que dice el vendedor — y escríbanlos aquí. La página calcula sola cuánta agua es un milímetro
+  de lluvia, si cumple lo que exige GLOBE, y les dibuja la regleta a tamaño real para imprimir en vinilo.
+  Funciona sin internet: guarden el archivo y ábranlo en cualquier computador.
+</div>
+
+<h2>1 · Las medidas de sus tubos</h2>
+<div class="campos noimprimir">
+  <div><label>Diámetro interno del colector (mm)<small>El tubo grande, la boca por donde entra la lluvia</small></label>
+    <input type="number" id="dCol" value="102" step="0.1"></div>
+  <div><label>Diámetro interno del tubo de medición (mm)<small>El tubo delgado de adentro</small></label>
+    <input type="number" id="dTubo" value="32.3" step="0.1"></div>
+  <div><label>Alto útil del tubo de medición (mm)<small>Desde el fondo hasta donde se desborda</small></label>
+    <input type="number" id="hTubo" value="250" step="1"></div>
+  <div><label>Alto del cilindro exterior (mm)<small>Su capacidad total de reserva</small></label>
+    <input type="number" id="hCol" value="300" step="1"></div>
+</div>
+
+
+<h2>1b · Cómo medir bien esos diámetros</h2>
+
+<div class="campos noimprimir" style="grid-template-columns:1fr">
+<svg viewBox="0 0 760 250" style="width:100%;max-width:760px;background:#F7FBFF;border-radius:10px">
+  <text x="20" y="28" font-size="15" font-weight="700" fill="#08295F" font-family="sans-serif">Con calibrador: use las puntas de arriba, las de interiores</text>
+  <!-- tubo en corte -->
+  <ellipse cx="150" cy="140" rx="95" ry="34" fill="none" stroke="#1270D9" stroke-width="3"/>
+  <ellipse cx="150" cy="140" rx="80" ry="26" fill="#8BE5FD" fill-opacity=".35" stroke="#1270D9" stroke-width="2"/>
+  <!-- puntas del calibrador -->
+  <path d="M70 140 l0 -16 l8 0 l0 16 z" fill="#0A327A"/>
+  <path d="M230 140 l0 -16 l-8 0 l0 16 z" fill="#0A327A"/>
+  <line x1="74" y1="140" x2="226" y2="140" stroke="#0A327A" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="150" y="132" text-anchor="middle" font-size="13" fill="#0A327A" font-family="sans-serif">diámetro interno</text>
+  <text x="150" y="205" text-anchor="middle" font-size="13" fill="#6F7A80" font-family="sans-serif">Las puntas tocan la pared por dentro,</text>
+  <text x="150" y="222" text-anchor="middle" font-size="13" fill="#6F7A80" font-family="sans-serif">sin forzar. Anote el número.</text>
+  <!-- segunda medida girada -->
+  <ellipse cx="420" cy="140" rx="95" ry="34" fill="none" stroke="#1270D9" stroke-width="3"/>
+  <ellipse cx="420" cy="140" rx="80" ry="26" fill="#8BE5FD" fill-opacity=".35" stroke="#1270D9" stroke-width="2"/>
+  <line x1="420" y1="116" x2="420" y2="164" stroke="#FBC909" stroke-width="4"/>
+  <line x1="340" y1="140" x2="500" y2="140" stroke="#FBC909" stroke-width="4"/>
+  <text x="420" y="205" text-anchor="middle" font-size="13" fill="#6F7A80" font-family="sans-serif">Mida en dos posiciones girando 90°:</text>
+  <text x="420" y="222" text-anchor="middle" font-size="13" fill="#6F7A80" font-family="sans-serif">los tubos vienen algo ovalados. Promedie.</text>
+  <!-- metodo del agua -->
+  <text x="560" y="28" font-size="15" font-weight="700" fill="#08295F" font-family="sans-serif">Sin calibrador: con agua</text>
+  <rect x="600" y="55" width="80" height="150" rx="4" fill="none" stroke="#1270D9" stroke-width="3"/>
+  <rect x="603" y="120" width="74" height="82" fill="#2DB2FF" fill-opacity=".55"/>
+  <line x1="690" y1="120" x2="712" y2="120" stroke="#0A327A" stroke-width="2"/>
+  <line x1="690" y1="202" x2="712" y2="202" stroke="#0A327A" stroke-width="2"/>
+  <line x1="701" y1="120" x2="701" y2="202" stroke="#0A327A" stroke-width="2"/>
+  <text x="718" y="166" font-size="13" fill="#0A327A" font-family="sans-serif">altura</text>
+  <text x="640" y="228" text-anchor="middle" font-size="13" fill="#6F7A80" font-family="sans-serif">agua ya pesada en la báscula</text>
+</svg>
+</div>
+
+<div class="aviso noimprimir">
+  <strong>El método del agua es mejor que el calibrador, y aquí está el porqué.</strong>
+  Para medir la lluvia no necesitan el diámetro: necesitan el <em>área</em>. Si miden el diámetro y lo elevan al
+  cuadrado, cualquier error se duplica, y además el tubo casi nunca es un círculo perfecto. Si en cambio echan
+  una cantidad de agua <em>pesada</em> dentro del tubo y miden hasta dónde subió, obtienen el área verdadera de una
+  vez, con ovalidad y todo. Usen el calibrador para la revisión rápida y el agua para la medida definitiva.
+</div>
+
+<div class="campos noimprimir">
+  <div><label>Agua echada en el tubo (gramos)<small>1 mL de agua = 1 g. Use al menos 200 g.</small></label>
+    <input type="number" id="gAgua" value="200" step="1"></div>
+  <div><label>Altura que alcanzó el agua (mm)<small>Medida con regla, desde el fondo</small></label>
+    <input type="number" id="hAgua" value="24.5" step="0.1"></div>
+</div>
+<div class="res noimprimir"><dl id="salidaAgua"></dl></div>
+
+<h2>2 · Lo que dan esas medidas</h2>
+<div class="res"><dl id="salida"></dl></div>
+<div id="veredicto"></div>
+
+<h2>3 · Calibración con báscula</h2>
+<p class="noimprimir">Un mililitro de agua pesa un gramo. Echen el agua pesada en la báscula y comprueben que el
+nivel llegue a la altura indicada. Si no llega, el diámetro real no es el que midieron.</p>
+<table id="tablaCal"></table>
+
+
+<h2>3b · Calibración por puntos (la más precisa)</h2>
+<div class="aviso noimprimir">
+  <strong>Para qué sirve.</strong> El tubo no es perfectamente uniforme a lo largo: su diámetro varía unas décimas
+  de milímetro, así que la escala teórica se va desviando poco a poco. Aquí no se supone nada: ustedes echan agua
+  en pasos, anotan hasta dónde llegó <em>de verdad</em> cada vez, y la regleta se dibuja con esas marcas reales.
+  Entre punto y punto se interpola, que ahí sí la desviación es despreciable.
+  <br><br>
+  <strong>Cómo se hace.</strong> Con el tubo vertical y vacío, echen agua pesada en la báscula de a poquitos
+  —unos 40 g cada vez, que equivalen a unos 5 mm de lluvia— y después de cada echada midan con la regla la altura
+  alcanzada. Escriban abajo el <em>acumulado</em>: cuánta agua lleva en total y a qué altura llegó.
+</div>
+<div class="campos noimprimir" style="grid-template-columns:1fr">
+  <div><label>Puntos medidos: agua acumulada en gramos, coma, altura alcanzada en mm — uno por renglón
+    <small>Ejemplo: 40.9, 50.2 · No hace falta escribir el 0,0 del principio: se asume.</small></label>
+    <textarea id="puntos" rows="7" style="width:100%;padding:10px 12px;border:2px solid #cfdcea;border-radius:8px;
+      font-size:16px;font-family:ui-monospace,monospace"></textarea></div>
+</div>
+<div class="campos noimprimir" style="grid-template-columns:1fr">
+  <div><label>¿Con cuál dibujo la regleta?</label>
+    <select id="modoEscala" style="width:100%;padding:10px 12px;border:2px solid #cfdcea;border-radius:8px;font-size:16px;font-family:inherit">
+      <option value="teorica">Escala teórica — rápida, con solo los diámetros</option>
+      <option value="puntos">Escala por puntos — más precisa, con las alturas medidas</option>
+    </select></div>
+</div>
+<table id="tablaPuntos" class="noimprimir"></table>
+<div id="avisoPuntos"></div>
+
+<h2>4 · La regleta</h2>
+<div class="aviso noimprimir">
+  <strong>Antes de imprimir, lean esto.</strong> En el diálogo de impresión pongan la escala en <b>100 %</b>
+  y desactiven «ajustar a la página»: si la impresora encoge el dibujo, la regleta queda mal y el pluviómetro
+  mide mal para siempre. Después de imprimir, midan con la regla la barra de control de 100 mm que aparece arriba
+  de la regleta. Si mide 100 mm exactos, la impresión quedó bien.
+</div>
+<button class="noimprimir" onclick="window.print()">Imprimir la regleta</button>
+<div id="regleta"></div>
+
+
+<h2>5 · Plan de impresión 3D</h2>
+<div class="aviso noimprimir">
+  Respondan cómo es la impresora que tienen a mano y abajo sale el plan: qué variante de las piezas les sirve,
+  con qué parámetros imprimir y en qué posición poner cada pieza. Si cambian de impresora, cambian los números
+  y el plan se rehace solo.
+</div>
+<div class="campos noimprimir">
+  <div><label>Ancho de la cama (mm)<small>El lado más corto de la base</small></label>
+    <input type="number" id="camaX" value="220" step="1"></div>
+  <div><label>Alto máximo de impresión (mm)</label>
+    <input type="number" id="camaZ" value="250" step="1"></div>
+  <div><label>Diámetro de boquilla (mm)<small>Casi siempre 0,4</small></label>
+    <input type="number" id="boquilla" value="0.4" step="0.1"></div>
+  <div><label>Material<small>Va a estar al sol y a la lluvia</small></label>
+    <select id="material" style="width:100%;padding:10px 12px;border:2px solid #cfdcea;border-radius:8px;font-size:17px;font-family:inherit">
+      <option value="PETG">PETG</option><option value="ASA">ASA</option><option value="PLA">PLA</option>
+    </select></div>
+  <div><label>¿La impresora es cerrada?<small>Con tapa y paredes</small></label>
+    <select id="recinto" style="width:100%;padding:10px 12px;border:2px solid #cfdcea;border-radius:8px;font-size:17px;font-family:inherit">
+      <option value="no">No, es abierta</option><option value="si">Sí, es cerrada</option></select></div>
+</div>
+<div id="planImpresion"></div>
+
+</main></div>
+<script>
+function num(id){ return parseFloat(document.getElementById(id).value) || 0; }
+
+function calcular(){
+  const dCol = num('dCol'), dTubo = num('dTubo'), hTubo = num('hTubo'), hCol = num('hCol');
+  const areaCol = Math.PI * Math.pow(dCol/2, 2) / 100;   // cm2
+  const areaTubo = Math.PI * Math.pow(dTubo/2, 2) / 100; // cm2
+  const mlPorMm = areaCol / 10;               // 1 mm sobre A cm2 = A/10 mL
+  const factor = areaCol / areaTubo;          // amplificacion
+  const mmPorMmLluvia = factor;               // mm que sube el tubo por cada mm de lluvia
+  const lluviaMaxTubo = hTubo / factor;       // mm de lluvia antes de desbordar al exterior
+  const sepMarca = factor * 0.2;              // separacion de la marca de 0.2 mm
+
+  document.getElementById('salida').innerHTML = `
+    <dt>Área del colector</dt><dd>${areaCol.toFixed(1)} cm²</dd>
+    <dt>1 mm de lluvia equivale a</dt><dd>${mlPorMm.toFixed(2)} mL (= ${mlPorMm.toFixed(2)} g)</dd>
+    <dt>Factor de amplificación</dt><dd>${factor.toFixed(2)} ×</dd>
+    <dt>1 mm de lluvia hace subir el tubo</dt><dd>${mmPorMmLluvia.toFixed(1)} mm</dd>
+    <dt>Separación entre marcas de 0,2 mm</dt><dd>${sepMarca.toFixed(1)} mm</dd>
+    <dt>Lluvia medible en el tubo antes de desbordar</dt><dd>${lluviaMaxTubo.toFixed(1)} mm</dd>
+    <dt>Capacidad total (cilindro exterior)</dt><dd>${hCol.toFixed(0)} mm de lluvia</dd>`;
+
+  // Veredicto GLOBE
+  let fallos = [];
+  if (dCol < 102) fallos.push(`el colector mide ${dCol} mm y GLOBE pide 102 mm o más`);
+  if (hCol < 280) fallos.push(`el cilindro exterior mide ${hCol} mm y GLOBE pide medir 280 mm de lluvia sin desbordarse`);
+  if (sepMarca < 1.5) fallos.push(`las marcas de 0,2 mm quedarían a ${sepMarca.toFixed(1)} mm entre sí, demasiado juntas para leerlas a simple vista: el tubo de medición debería ser más delgado`);
+  const v = document.getElementById('veredicto');
+  if (fallos.length === 0){
+    v.className = 'veredicto si';
+    v.innerHTML = `<b>Cumple la especificación de GLOBE</b>Colector de ${dCol} mm, capacidad de ${hCol} mm de lluvia,
+      y resolución de 0,2 mm con marcas cada ${sepMarca.toFixed(1)} mm, que se leen sin esfuerzo.`;
+  } else {
+    v.className = 'veredicto no';
+    v.innerHTML = `<b>Todavía no cumple</b>` + fallos.map(f => '• ' + f).join('<br>');
+  }
+
+  // Tabla de calibracion
+  let filas = '<tr><th>Lluvia simulada</th><th>Agua a pesar</th><th>El nivel debe llegar a</th></tr>';
+  [1, 5, 10, 20].forEach(mm => {
+    filas += `<tr><td>${mm} mm</td><td>${(mm*mlPorMm).toFixed(1)} g</td><td>${(mm*factor).toFixed(0)} mm</td></tr>`;
+  });
+  document.getElementById('tablaCal').innerHTML = filas;
+
+  const pts = pintarPuntos(mlPorMm, factor);
+  const modo = document.getElementById('modoEscala').value;
+  dibujarRegleta(factor, lluviaMaxTubo, pts, modo, mlPorMm);
+  planImpresion(dCol);
+}
+
+
+
+// ---- Plan de impresion 3D ----
+const MATERIALES = {
+  PETG: {boquillaT:'235-245 °C', camaT:'75-85 °C', ventilador:'30-50 %', recinto:false,
+         nota:'Buena opción: aguanta sol y lluvia sin recinto cerrado. Imprime lento en la primera capa.'},
+  ASA:  {boquillaT:'245-260 °C', camaT:'95-105 °C', ventilador:'0-20 %', recinto:true,
+         nota:'El que mejor aguanta el sol a la larga, pero necesita impresora cerrada o se despega y se agrieta.'},
+  PLA:  {boquillaT:'200-215 °C', camaT:'55-60 °C', ventilador:'100 %', recinto:false,
+         nota:'Fácil de imprimir, pero NO sirve para la intemperie: al sol se vuelve quebradizo en pocos meses.'}
+};
+
+function planImpresion(dCol){
+  const camaX = num('camaX'), camaZ = num('camaZ'), boq = num('boquilla');
+  const mat = document.getElementById('material').value;
+  const recinto = document.getElementById('recinto').value === 'si';
+  const m = MATERIALES[mat];
+  const necesario = dCol + 18;          // diametro del colector + pared + reborde + margen
+  const capa = boq <= 0.4 ? 0.2 : Math.round(boq*0.5*100)/100;
+
+  let avisos = [];
+  if (mat === 'PLA') avisos.push('<b>Cambien de material si pueden.</b> El PLA no aguanta la intemperie: en pocos meses al sol se vuelve quebradizo y la pieza se parte. Si es lo único que hay, sirve para el prototipo, no para el pluviómetro que van a instalar.');
+  if (m.recinto && !recinto) avisos.push('<b>El ASA sin impresora cerrada da problemas.</b> Se despega de la cama y se agrieta en capas altas. O consiguen un recinto (sirve hasta una caja de cartón cubriendo la impresora) o mejor usen PETG.');
+  if (camaZ < 60) avisos.push('<b>Poca altura de impresión.</b> El embudo hay que acostarlo o partirlo también en altura.');
+
+  let variante, detalleVariante;
+  if (camaX >= necesario){
+    variante = 'Embudo de una sola pieza';
+    detalleVariante = `Su cama de ${camaX} mm da de sobra para los ${necesario.toFixed(0)} mm que necesita el embudo completo. Esta es la mejor opción: sin uniones no hay por dónde filtrarse el agua.`;
+  } else {
+    const partes = Math.ceil(necesario / (camaX - 20));
+    variante = `Embudo partido en ${partes} segmentos`;
+    detalleVariante = `El embudo completo necesita ${necesario.toFixed(0)} mm y su cama tiene ${camaX} mm, así que hay que partirlo en ${partes} pedazos con pines de alineación. <b>Sellen las uniones por dentro con epóxica o silicona neutra:</b> cada unión es una filtración posible, y el agua que se filtra es lluvia que nunca se midió.`;
+  }
+
+  document.getElementById('planImpresion').innerHTML = `
+    <div class="res">
+      <dl>
+        <dt>Variante que les sirve</dt><dd style="font-size:17px">${variante}</dd>
+        <dt>Altura de capa</dt><dd>${capa} mm</dd>
+        <dt>Perímetros</dt><dd>4</dd>
+        <dt>Relleno</dt><dd>25 % giroide</dd>
+        <dt>Temperatura de boquilla</dt><dd>${m.boquillaT}</dd>
+        <dt>Temperatura de cama</dt><dd>${m.camaT}</dd>
+        <dt>Ventilador</dt><dd>${m.ventilador}</dd>
+      </dl>
+      <p style="margin:14px 0 0">${detalleVariante}</p>
+      <p style="margin:10px 0 0"><em>${m.nota}</em></p>
+    </div>
+    ${avisos.map(a => `<div class="veredicto no">${a}</div>`).join('')}
+    <div class="caja" style="background:#F2F8FE;border-left:7px solid var(--azul-claro);padding:18px 22px;border-radius:0 8px 8px 0;margin:18px 0">
+      <b>Cómo poner cada pieza en la cama</b>
+      <ul style="margin:8px 0 0;padding-left:22px">
+        <li><b>Embudo:</b> con la boca hacia abajo, apoyado en el borde ancho. Así no necesita soportes y el interior queda liso, que es lo que hace que el agua escurra toda.</li>
+        <li><b>Anillo antipájaros:</b> acostado, plano sobre la cama.</li>
+        <li><b>Soporte del tubo de medición:</b> de pie, como va montado.</li>
+        <li><b>Abrazadera del poste:</b> partida en dos mitades, cada una con la cara plana sobre la cama.</li>
+      </ul>
+      <p style="margin:12px 0 0"><b>Antes de imprimir las piezas buenas:</b> impriman una pieza de prueba con encajes
+      de 0,1 a 0,5 mm de holgura y vean cuál entra bien en su impresora. Ese número es el que hace que las piezas
+      encajen a la primera en vez de quedar flojas o no entrar. Es media hora que ahorra tres impresiones perdidas.</p>
+    </div>
+    <div class="aviso"><b>Cuidado con el pie de la boquilla:</b> el borde del colector es la pieza de precisión de
+    todo el instrumento. Si el primer perímetro sale aplastado o con rebaba, el diámetro real cambia y con él toda
+    la medición. Revisen esa primera capa antes de dar por buena la pieza.</div>`;
+}
+
+// ---- Calibracion por puntos ----
+function leerPuntos(){
+  const txt = document.getElementById('puntos').value || '';
+  const pts = [];
+  txt.split(/\n/).forEach(linea => {
+    const m = linea.split(/[,;\t]/);
+    if (m.length < 2) return;
+    const g = parseFloat(m[0]), h = parseFloat(m[1]);
+    if (isFinite(g) && isFinite(h) && g > 0 && h > 0) pts.push({g: g, h: h});
+  });
+  pts.sort((a,b) => a.g - b.g);
+  return pts;
+}
+
+function pintarPuntos(mlPorMm, factor){
+  const pts = leerPuntos();
+  const tabla = document.getElementById('tablaPuntos');
+  const aviso = document.getElementById('avisoPuntos');
+  if (pts.length === 0){ tabla.innerHTML = ''; aviso.innerHTML = ''; return pts; }
+
+  let filas = '<tr><th>Agua acumulada</th><th>Altura medida</th><th>Lluvia equivalente</th>' +
+              '<th>Altura teórica</th><th>Desviación</th></tr>';
+  let peor = 0;
+  pts.forEach(pt => {
+    const lluvia = pt.g / mlPorMm;          // mm de lluvia que representa esa agua
+    const teorica = lluvia * factor;        // donde deberia llegar si el tubo fuera perfecto
+    const desv = teorica > 0 ? (pt.h - teorica) / teorica * 100 : 0;
+    if (Math.abs(desv) > Math.abs(peor)) peor = desv;
+    filas += `<tr><td>${pt.g.toFixed(1)} g</td><td>${pt.h.toFixed(1)} mm</td>` +
+             `<td>${lluvia.toFixed(2)} mm</td><td>${teorica.toFixed(1)} mm</td>` +
+             `<td>${desv >= 0 ? '+' : ''}${desv.toFixed(1)} %</td></tr>`;
+  });
+  tabla.innerHTML = filas;
+
+  if (Math.abs(peor) < 1){
+    aviso.className = 'veredicto si';
+    aviso.innerHTML = `<b>El tubo es muy uniforme</b>La mayor desviación es de ${peor.toFixed(1)} %.
+      Con la escala teórica les basta; la de puntos casi no cambia nada.`;
+  } else {
+    aviso.className = 'veredicto no';
+    aviso.innerHTML = `<b>Vale la pena usar la escala por puntos</b>Hay una desviación de hasta
+      ${peor.toFixed(1)} % respecto a la teórica. En milímetros de lluvia eso ya se nota, así que dibujen la
+      regleta con las alturas medidas.`;
+  }
+  return pts;
+}
+
+// Devuelve la altura (mm) que corresponde a una lluvia dada, interpolando entre los puntos medidos.
+function alturaInterpolada(lluvia, pts, mlPorMm){
+  const lista = [{l: 0, h: 0}].concat(pts.map(pt => ({l: pt.g / mlPorMm, h: pt.h})));
+  for (let i = 1; i < lista.length; i++){
+    if (lluvia <= lista[i].l){
+      const a = lista[i-1], b = lista[i];
+      const t = (lluvia - a.l) / (b.l - a.l);
+      return a.h + t * (b.h - a.h);
+    }
+  }
+  return null;   // fuera del rango calibrado: no se dibuja
+}
+
+function dibujarRegleta(factor, lluviaMax, pts, modo, mlPorMm){
+  const px = 96/25.4;                       // 1 mm en px CSS a 96 dpi
+  const altoMm = Math.min(lluviaMax, 25) * factor;  // altura util a dibujar
+  const anchoMm = 34;                       // ancho de la tira que se recorta
+  const lienzoMm = 112;                     // el lienzo es mas ancho para que quepa la barra de control
+  const W = lienzoMm*px, H = (altoMm+24)*px;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${lienzoMm} ${altoMm+24}">`;
+  // barra de control de 100 mm
+  s += `<line x1="2" y1="6" x2="102" y2="6" stroke="#000" stroke-width="0.4"/>
+        <line x1="2" y1="3" x2="2" y2="9" stroke="#000" stroke-width="0.4"/>
+        <line x1="102" y1="3" x2="102" y2="9" stroke="#000" stroke-width="0.4"/>
+        <text x="2" y="14" font-size="3.2" font-family="sans-serif">control: esta linea debe medir 100 mm exactos</text>`;
+  const y0 = altoMm + 20;                   // cero abajo
+  s += `<rect x="2" y="18" width="${anchoMm-4}" height="${altoMm}" fill="none" stroke="#08295F" stroke-width="0.3"/>`;
+  const totalDecimas = Math.floor(lluviaMax*10);
+  for (let i=0; i<=Math.min(totalDecimas, 2500); i++){
+    const lluvia = i/10;                    // cada 0.1 mm
+    let altura;
+    if (modo === 'puntos' && pts.length > 0){
+      altura = alturaInterpolada(lluvia, pts, mlPorMm);
+      if (altura === null) break;           // mas alla de lo calibrado no se inventa
+    } else {
+      altura = lluvia * factor;
+    }
+    const y = y0 - altura;
+    if (y < 18) break;
+    let largo, grosor;
+    if (Math.abs(lluvia % 1) < 0.001)      { largo = 12; grosor = 0.4; }
+    else if (Math.abs(lluvia % 0.5) < 0.001){ largo = 8;  grosor = 0.3; }
+    else                                    { largo = 5;  grosor = 0.2; }
+    s += `<line x1="3" y1="${y}" x2="${3+largo}" y2="${y}" stroke="#000" stroke-width="${grosor}"/>`;
+    if (Math.abs(lluvia % 1) < 0.001){
+      s += `<text x="${3+largo+2}" y="${y+1.2}" font-size="3.4" font-family="sans-serif">${lluvia.toFixed(0)}</text>`;
+    }
+  }
+  s += `<text x="3" y="${y0+4}" font-size="3" font-family="sans-serif">0 = fondo del tubo · milimetros de lluvia · Pluvia CC-BY</text>`;
+  s += `</svg>`;
+  document.getElementById('regleta').innerHTML = s;
+}
+
+function calcularAgua(){
+  const g = num('gAgua'), h = num('hAgua');
+  const el = document.getElementById('salidaAgua');
+  if (g <= 0 || h <= 0){ el.innerHTML = ''; return; }
+  const areaMm2 = (g * 1000) / h;            // 1 g = 1000 mm3
+  const areaCm2 = areaMm2 / 100;
+  const diam = 2 * Math.sqrt(areaMm2 / Math.PI);
+  el.innerHTML = `
+    <dt>Área real del tubo</dt><dd>${areaCm2.toFixed(2)} cm²</dd>
+    <dt>Equivale a un diámetro de</dt><dd>${diam.toFixed(1)} mm</dd>
+    <dt>Qué hacer con esto</dt><dd style="font-size:15px">escriba ${diam.toFixed(1)} arriba</dd>`;
+}
+
+document.querySelectorAll('input, textarea, select').forEach(i => i.addEventListener('input', () => { calcular(); calcularAgua(); }));
+calcularAgua();
+calcular();
+</script>
+</body></html>

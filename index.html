@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pluvia — medir la lluvia entre todos</title>
+<meta name="description" content="Proyecto de ciencia ciudadana para medir la lluvia con pluviómetros manuales y reportarla por WhatsApp. AC3, con el apoyo del programa NASA Lifelines.">
+<style>
+ :root{--amarillo:#FBC909;--azul-claro:#4EA1D8;--azul:#2B72A6;--azul-oscuro:#173F6F;
+   --azul-noche:#0C2B4B;--tinte:#8DC3E4;--tinta:#1A1D1F;--gris:#6F7A80;--papel:#fff}
+ *{box-sizing:border-box}
+ body{margin:0;background:#eef1f4;color:var(--tinta);
+   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+   font-size:17px;line-height:1.6}
+ a{color:var(--azul)}
+ .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+ header{background:var(--azul-noche);color:#fff;padding:54px 0 46px}
+ header .logo{width:96px;height:96px;background:url("logo-institucional.svg") no-repeat left center;
+   background-size:contain;margin-bottom:24px;border-radius:14px}
+ header h1{font-size:40px;margin:0 0 14px;line-height:1.15}
+ header p{margin:0;font-size:20px;color:var(--tinte);max-width:62ch}
+ .franja{background:var(--tinte);color:var(--azul-noche);padding:14px 0;font-weight:600}
+ main{background:var(--papel)}
+ section{padding:44px 0;border-bottom:1px solid #e3e9ef}
+ h2{font-size:27px;color:var(--azul-noche);margin:0 0 8px}
+ .lead{color:var(--gris);margin:0 0 22px;max-width:70ch}
+ .tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+ .t{border:1px solid #dde5ec;border-radius:12px;padding:22px;background:#fbfdff;display:flex;flex-direction:column}
+ .t h3{margin:0 0 8px;font-size:19px;color:var(--azul-oscuro)}
+ .t p{margin:0 0 16px;font-size:16px;color:#333;flex:1}
+ .t a{font-weight:600;text-decoration:none}
+ .t a:hover{text-decoration:underline}
+ .etq{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+   padding:3px 9px;border-radius:20px;margin-bottom:10px;align-self:flex-start}
+ .listo{background:#e8f6ec;color:#1a7f37}
+ .borrador{background:#FFF7DA;color:#8a6d00}
+ .pronto{background:#eef1f4;color:var(--gris)}
+ .caja{background:#F2F8FE;border-left:7px solid var(--azul-claro);padding:20px 24px;border-radius:0 10px 10px 0;margin:22px 0}
+ .caja h3{margin:0 0 8px;color:var(--azul-oscuro)}
+ ol.fases{list-style:none;padding:0;margin:0}
+ ol.fases li{padding:12px 0;border-bottom:1px dashed #dde5ec;display:flex;gap:16px;align-items:baseline}
+ ol.fases li b{color:var(--azul);min-width:78px;display:inline-block}
+ footer{background:var(--azul-noche);color:#cfe4f7;padding:38px 0;font-size:15px}
+ footer a{color:var(--amarillo)}
+ footer p{margin:0 0 8px;max-width:75ch}
+</style></head><body>
+
+<header><div class="wrap">
+  <div class="logo"></div>
+  <h1>Medir la lluvia entre todos</h1>
+  <p>Pluvia es un proyecto de ciencia ciudadana: pluviómetros sencillos, un reporte por WhatsApp y datos abiertos
+  que sirven para entender cómo está cambiando la lluvia. Empieza en Pore y Yopal, en Casanare.</p>
+</div></header>
+
+<div class="franja"><div class="wrap">Todo lo de esta página es material libre: se puede copiar, imprimir y adaptar citando la fuente.</div></div>
+
+<main>
+
+<section><div class="wrap">
+  <h2>Qué es Pluvia</h2>
+  <p class="lead">Tres ideas y ya está entendido.</p>
+  <div class="tarjetas">
+    <div class="t"><h3>Un pluviómetro por sitio</h3><p>Un instrumento sencillo, hecho en casa o impreso, instalado
+    donde vive gente que quiera medir. No hace falta electricidad ni conexión.</p></div>
+    <div class="t"><h3>Un reporte al día</h3><p>Cada mañana se lee cuánta lluvia cayó y se manda por WhatsApp.
+    Toma menos de un minuto y no requiere aprender nada nuevo.</p></div>
+    <div class="t"><h3>Datos que quedan</h3><p>Las mediciones se acumulan, se publican abiertas y llegan a la
+    plataforma GLOBE de la NASA. Un dato aislado no dice nada; muchos años de datos, sí.</p></div>
+  </div>
+  <div class="caja">
+    <h3>Por qué importa</h3>
+    <p style="margin:0">Los datos oficiales de lluvia son precisos pero escasos y a veces desactualizados. Con
+    ciencia ciudadana se consiguen muchos más puntos de medición. No serán perfectos, pero permiten ver
+    comportamientos que hoy no se ven: si llueve menos que antes, si las lluvias se corrieron de mes, si hay
+    sequía. Y quien mide, decide mejor.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Cómo participar</h2>
+  <p class="lead">Hay tres formas de entrar, según lo que quiera hacer.</p>
+  <div class="tarjetas">
+    <div class="t"><span class="etq listo">Disponible</span>
+      <h3>Quiero medir</h3>
+      <p>Construya su pluviómetro, instálelo bien y reporte todos los días. La guía explica cómo hacerlo y,
+      sobre todo, dónde ponerlo, que es donde se pierden la mayoría de las mediciones.</p>
+      <a href="guias/construir-y-ubicar-el-pluviometro.html">Guía de construcción y ubicación →</a></div>
+    <div class="t"><span class="etq listo">Disponible</span>
+      <h3>Quiero construir uno preciso</h3>
+      <p>Si va a aportar datos a la red, el instrumento debe cumplir una especificación. La calculadora hace las
+      cuentas con las medidas de sus propios tubos y dibuja la escala para imprimir.</p>
+      <a href="herramientas/calculadora-regleta.html">Calculadora y generador de regleta →</a></div>
+    <div class="t"><span class="etq pronto">En preparación</span>
+      <h3>Quiero enseñar</h3>
+      <p>El curso para docentes, con certificación de AC3, permite dictar Pluvia en el colegio. Cinco unidades,
+      con material listo para fotocopiar y para salones sin internet.</p>
+      <span style="color:var(--gris);font-size:15px">Plataforma por definir</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Materiales</h2>
+  <p class="lead">Todo con licencia Creative Commons Atribución: se puede imprimir, adaptar y repartir citando a
+  Pluvia y AC3. Lo marcado como borrador está en construcción y va a cambiar.</p>
+  <div class="tarjetas">
+    <div class="t"><span class="etq listo">Listo</span>
+      <h3>Construir y ubicar el pluviómetro</h3>
+      <p>Cinco páginas para imprimir en blanco y negro: qué significa un milímetro de lluvia, cómo construirlo,
+      cómo calibrarlo con una báscula de cocina y dónde instalarlo según el IDEAM y GLOBE, con lo propio del
+      llano casanareño.</p>
+      <a href="guias/construir-y-ubicar-el-pluviometro.html">Abrir la guía →</a></div>
+    <div class="t"><span class="etq borrador">Borrador</span>
+      <h3>Curso · Unidad 1: el ciclo del agua</h3>
+      <p>Once diapositivas para grados séptimo y octavo, con actividad en clase. Es una primera versión para
+      calibrar el formato; el contenido definitivo lo prepara el equipo docente.</p>
+      <a href="guias/curso-unidad-1-ciclo-del-agua.html">Ver las diapositivas →</a></div>
+    <div class="t"><span class="etq borrador">Borrador</span>
+      <h3>Cómo grabar los videos del curso</h3>
+      <p>Guía práctica para grabar con un celular: las reglas que deciden si un video sirve, cómo se graba una
+      clase y cómo se graba un armado, lista de tomas y un guion modelo.</p>
+      <a href="guias/grabar-los-videos.html">Abrir la guía →</a></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Herramientas</h2>
+  <p class="lead">Funcionan dentro del navegador y <strong>sin conexión</strong>: se guarda el archivo y se abre en
+  cualquier computador, aunque no haya internet.</p>
+  <div class="tarjetas">
+    <div class="t"><span class="etq listo">Listo</span>
+      <h3>Calculadora y generador de regleta</h3>
+      <p>Con el diámetro real de sus tubos calcula cuánta agua es un milímetro de lluvia, dice si el instrumento
+      cumple la especificación de GLOBE, guía la calibración con báscula, permite calibrar por puntos y dibuja la
+      regleta a tamaño real para imprimir. Incluye el plan de impresión 3D según la impresora que tengan.</p>
+      <a href="herramientas/calculadora-regleta.html">Abrir la calculadora →</a></div>
+    <div class="t"><span class="etq listo">Listo</span>
+      <h3>Pieza de prueba para impresión 3D</h3>
+      <p>Antes de imprimir el pluviómetro hay que saber qué holgura necesita su impresora. Esta pieza se imprime
+      una vez y ese número sirve para siempre. Archivo para OpenSCAD.</p>
+      <a href="modelos/prueba-holguras.scad">Descargar el archivo →</a></div>
+    <div class="t"><span class="etq pronto">En preparación</span>
+      <h3>Modelo del pluviómetro para imprimir</h3>
+      <p>Embudo con borde de precisión, soporte del tubo, anillo antipájaros y abrazadera de poste. Paramétrico:
+      cada quien le pone las medidas de los tubos que consiga en su región.</p>
+      <span style="color:var(--gris);font-size:15px">A la espera de las primeras pruebas de impresión</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>El proyecto por fases</h2>
+  <p class="lead">Pluvia tiene un frente tecnológico, uno académico, uno comunitario y uno de difusión.</p>
+  <ol class="fases">
+    <li><b>Fase 0</b><span>Presentación y página web. <em>En curso.</em></span></li>
+    <li><b>Fase 1</b><span>Curso de elaboración de pluviómetros · Core y API · ChatBot de WhatsApp · Entrega de pluviómetros con capacitación.</span></li>
+    <li><b>Fase 2</b><span>Identificación de actores y red · Tablero con datos propios, de la NASA y del IDEAM · Publicador en GLOBE · Reconocimientos.</span></li>
+    <li><b>Fase 3</b><span>Digitalización de históricos guardados en libretas · Presentación de la red a entes locales · Mapa vivo.</span></li>
+    <li><b>Fase 4</b><span>Notificaciones a la comunidad · Pluviómetro digital · Otros medios de captura · Red mesh para zonas sin cobertura.</span></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Sin internet</h2>
+  <div class="caja">
+    <p style="margin:0 0 10px">Buena parte de los colegios donde queremos que esto funcione no tienen conexión.
+    Por eso el material está pensado así:</p>
+    <ul style="margin:0">
+      <li>Las guías se imprimen y se fotocopian en blanco y negro sin perder nada.</li>
+      <li>Las herramientas funcionan dentro del navegador, sin conexión.</li>
+      <li><strong>Esta página entera cabe en una memoria USB</strong> y funciona igual descargada.</li>
+    </ul>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <p><strong>Pluvia</strong> es un proyecto de <strong>AC3</strong>, con el apoyo del programa <strong>NASA
+  Lifelines</strong>. Los materiales se publican bajo licencia Creative Commons Atribución (CC-BY), el código bajo
+  licencia libre y el diseño del hardware bajo CERN-OHL.</p>
+  <p>Las mediciones se publican como datos abiertos y se aportan a la plataforma GLOBE de la NASA. Los datos
+  personales de quienes reportan no se publican nunca.</p>
+  <p style="color:#8fb6d8;font-size:14px;margin-top:16px">Página en construcción — agosto de 2026. Lo que ve aquí
+  se irá completando a medida que avance el proyecto.</p>
+</div></footer>
+</body></html>
